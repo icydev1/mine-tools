@@ -1,0 +1,77 @@
+<div class="min-h-screen bg-[#FAFAFA] flex flex-col font-sans text-slate-900">
+  
+  <!-- Header / Navigation -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a routerLink="/" class="flex items-center gap-2.5 cursor-pointer group">
+          <div class="bg-gradient-to-tr from-indigo-600 to-violet-600 text-white p-2 rounded-xl shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/30 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700">Mine Tools</span>
+        </a>
+        
+        <div class="flex items-center gap-4">
+           <!-- Links -->
+           <a routerLink="/sitemap" class="text-sm font-medium text-slate-500 hover:text-indigo-600 cursor-pointer hidden sm:block">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <router-outlet (activate)="onActivate()"></router-outlet>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center justify-center">
+        <!-- Logo grayscale -->
+        <a routerLink="/" class="flex items-center gap-2 mb-6 opacity-80 grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer">
+          <div class="bg-indigo-600 text-white p-1.5 rounded-lg">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-lg font-bold text-slate-900">Mine Tools</span>
+        </a>
+
+        <p class="text-slate-500 text-sm text-center max-w-md mb-8">
+          A collection of useful calculators and tools for everyday life, finance, and business.
+        </p>
+
+        <div class="flex gap-6 mb-8 text-sm font-medium text-slate-500">
+           <a routerLink="/" class="hover:text-indigo-600 cursor-pointer">Home</a>
+           <a routerLink="/sitemap" class="hover:text-indigo-600 cursor-pointer">Sitemap</a>
+        </div>
+
+        <div class="border-t border-slate-100 w-full max-w-xs mb-8"></div>
+        
+        <div class="text-center">
+           <p class="text-slate-400 text-sm mb-2">© {{ currentYear() }} Mine Tools. All rights reserved.</p>
+           <p class="text-sm font-medium text-slate-600">
+             Crafted by <a href="https://himalayancoders.com/" target="_blank" class="text-indigo-600 hover:text-indigo-800 transition-colors hover:underline decoration-indigo-300 underline-offset-4">Himalayan Coders</a>
+           </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Simple Animation Styles -->
+<style>
+  .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+  .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
